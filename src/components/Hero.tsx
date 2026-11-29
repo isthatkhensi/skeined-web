@@ -2,8 +2,8 @@ import { motion } from "framer-motion";
 import Brand from "./Brand";
 import StoreBadges from "./StoreBadges";
 import FoundingCounter from "./FoundingCounter";
+import LaunchSticker from "./LaunchSticker";
 import heroMockup from "../assets/skeined-counter.png";
-import { isLaunched } from "../lib/links";
 
 const navLinks = [
   { label: "Features", href: "#features" },
@@ -13,8 +13,6 @@ const navLinks = [
 ];
 
 export default function Hero() {
-  const live = isLaunched();
-
   return (
     <section className="p-4">
       <div className="hero-cloud relative flex min-h-[640px] flex-col overflow-hidden rounded-card px-5 pt-7 sm:min-h-[760px] sm:px-10 lg:min-h-[820px] lg:px-16">
@@ -74,11 +72,6 @@ export default function Hero() {
               transition={{ delay: 0.4, duration: 0.6 }}
               className="mx-auto mt-7 w-full max-w-[440px] lg:mx-0"
             >
-              <p className="mb-3 text-[15px] font-semibold text-ink">
-                {live
-                  ? "Out now on iPhone and Android."
-                  : "Out 1/12 at 07:00. Pre-order on iPhone now."}
-              </p>
               <StoreBadges className="justify-center lg:justify-start" />
             </motion.div>
 
@@ -104,6 +97,7 @@ export default function Hero() {
               // to mobile only (founder, 2026-08-17).
               className="relative w-full max-w-[308px] md:max-w-[440px]"
             >
+              <LaunchSticker className="absolute -left-3 top-[14%] z-10 origin-top-left scale-[0.82] sm:scale-100 md:-left-16 lg:-left-24" />
               <img
                 src={heroMockup}
                 alt="Skeined app preview"

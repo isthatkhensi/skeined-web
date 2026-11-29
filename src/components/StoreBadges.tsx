@@ -17,7 +17,7 @@ export default function StoreBadges({
   const justify =
     align === "center" ? "justify-center" : align === "end" ? "justify-end" : align === "start" ? "justify-start" : "";
   return (
-    <div className={`flex flex-wrap items-start gap-3 ${justify} ${className}`}>
+    <div className={`flex flex-wrap items-center gap-3 ${justify} ${className}`}>
       <a
         href={APP_STORE_URL}
         target="_blank"
@@ -25,7 +25,7 @@ export default function StoreBadges({
         className="inline-block transition hover:-translate-y-px hover:opacity-90"
         aria-label={live ? "Download on the App Store" : "Pre-order on the App Store"}
       >
-        <img src="/badges/app-store.svg" alt="Download on the App Store" className="h-[44px] w-auto sm:h-[52px]" />
+        <img src="/badges/app-store.svg" alt="Download on the App Store" className="h-auto w-[150px] sm:w-[172px]" />
       </a>
       {live ? (
         <a
@@ -35,12 +35,14 @@ export default function StoreBadges({
           className="inline-block transition hover:-translate-y-px hover:opacity-90"
           aria-label="Get it on Google Play"
         >
-          <img src="/badges/google-play.png" alt="Get it on Google Play" className="h-[44px] w-auto sm:h-[52px]" />
+          <img src="/badges/google-play.png" alt="Get it on Google Play" className="h-auto w-[150px] sm:w-[172px]" />
         </a>
       ) : (
-        <span className="flex flex-col items-center" aria-label="Google Play: out 1 December">
-          <img src="/badges/google-play.png" alt="Get it on Google Play" className="h-[44px] w-auto sm:h-[52px] opacity-50" />
-          <span className="mt-1 text-[12px] font-semibold text-ink/80">Out 1/12</span>
+        <span className="relative inline-block" aria-label="Google Play: out 1 December">
+          <img src="/badges/google-play.png" alt="Get it on Google Play" className="h-auto w-[150px] opacity-50 sm:w-[172px]" />
+          <span className="absolute -right-2 -top-2.5 rounded-full bg-clay px-2 py-0.5 text-[11px] font-bold text-ink shadow-sm">
+            1/12
+          </span>
         </span>
       )}
     </div>

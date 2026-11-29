@@ -1,4 +1,4 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import PageViews from "./components/PageViews";
 import ScrollToTop from "./components/ScrollToTop";
 import Landing from "./components/Landing";
@@ -11,8 +11,6 @@ import Confirm from "./pages/Confirm";
 import AuthError from "./pages/AuthError";
 import Get from "./pages/Get";
 import NotFound from "./pages/NotFound";
-import Waitlisted from "./pages/Waitlisted";
-import Beta from "./pages/Beta";
 import Changelog from "./pages/Changelog";
 import Install from "./pages/Install";
 import BetaBanner from "./components/BetaBanner";
@@ -35,7 +33,8 @@ export default function App() {
         <Route path="/privacy-policy" element={<Privacy />} />
         <Route path="/terms" element={<Terms />} />
         <Route path="/support" element={<Support />} />
-        <Route path="/beta" element={<Beta />} />
+        {/* Early access is over: old story stickers and waitlist emails land on the homepage. */}
+        <Route path="/beta" element={<Navigate to="/" replace />} />
         <Route path="/changelog" element={<Changelog />} />
         {/* Not in nav — reached only from a tester email. */}
         <Route path="/install" element={<Install />} />
@@ -46,7 +45,7 @@ export default function App() {
         <Route path="/confirm" element={<Confirm />} />
         <Route path="/auth-error" element={<AuthError />} />
         <Route path="/get" element={<Get />} />
-        <Route path="/welcome" element={<Waitlisted />} />
+        <Route path="/welcome" element={<Navigate to="/" replace />} />
 
         <Route path="*" element={<NotFound />} />
       </Routes>
