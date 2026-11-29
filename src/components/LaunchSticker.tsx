@@ -38,12 +38,11 @@ export default function LaunchSticker({ className = "" }: { className?: string }
 
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.85, rotate: -8 }}
-      animate={{ opacity: 1, scale: 1, rotate: -4, y: [0, -6, 0] }}
+      initial={{ opacity: 0, scale: 0.85 }}
+      animate={{ opacity: 1, scale: 1, y: [0, -6, 0] }}
       transition={{
         opacity: { delay: 0.7, duration: 0.4 },
         scale: { delay: 0.7, type: "spring", stiffness: 260, damping: 16 },
-        rotate: { delay: 0.7, type: "spring", stiffness: 260, damping: 16 },
         y: { delay: 1.2, duration: 4, repeat: Infinity, ease: "easeInOut" },
       }}
       className={`relative w-[232px] rounded-[22px] bg-white p-4 text-center text-ink shadow-2xl shadow-black/15 ring-1 ring-black/5 sm:w-[268px] sm:p-5 ${className}`}

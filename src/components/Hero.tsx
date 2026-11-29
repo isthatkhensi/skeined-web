@@ -97,7 +97,11 @@ export default function Hero() {
               // to mobile only (founder, 2026-08-17).
               className="relative w-full max-w-[308px] md:max-w-[440px]"
             >
-              <LaunchSticker className="absolute -left-3 top-[14%] z-10 origin-top-left scale-[0.82] sm:scale-100 md:-left-16 lg:-left-24" />
+              {/* Mobile: centred over the top of the phone. Desktop: on the phone's
+                  left side, half on and half off, so the layout keeps its width. */}
+              <div className="absolute -top-10 left-1/2 z-10 -translate-x-1/2 lg:left-auto lg:right-full lg:top-[34%] lg:translate-x-[45%]">
+                <LaunchSticker />
+              </div>
               <img
                 src={heroMockup}
                 alt="Skeined app preview"
