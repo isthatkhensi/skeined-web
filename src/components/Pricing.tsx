@@ -163,12 +163,12 @@ function TierCard({
       </ul>
 
       <a
-        href="#waitlist"
+        href="#download"
         className={`mt-8 rounded-full px-5 py-3 text-center text-sm font-semibold transition hover:opacity-90 ${
           tier.featured ? "bg-ink text-white" : "bg-ink text-white"
         }`}
       >
-        Join waitlist
+        Get the app
       </a>
     </article>
   );
@@ -213,7 +213,7 @@ export default function Pricing() {
               </p>
             </div>
             <a
-              href="#waitlist"
+              href="#download"
               className="flex-shrink-0 rounded-full bg-clay px-6 py-3 text-sm font-semibold text-ink transition hover:opacity-90"
             >
               Claim your spot

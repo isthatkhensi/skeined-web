@@ -24,7 +24,7 @@ export const supportFaqs: AccordionItem[] = [
     q: "Is there an Android version?",
     a: ANDROID_AVAILABLE
       ? "Yes — Skeined is available on Android as well as iOS."
-      : "Not yet — Android is on the way. Join the waitlist and we'll let you know the moment it's ready.",
+      : "Yes — Skeined launches on Google Play on 1 December, the same day as iPhone.",
   },
   {
     q: "Do you sell my data?",
