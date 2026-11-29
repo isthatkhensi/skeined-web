@@ -10,6 +10,7 @@ import ResetPassword from "./pages/ResetPassword";
 import Confirm from "./pages/Confirm";
 import AuthError from "./pages/AuthError";
 import Get from "./pages/Get";
+import Download from "./pages/Download";
 import NotFound from "./pages/NotFound";
 import Changelog from "./pages/Changelog";
 import Install from "./pages/Install";
@@ -45,6 +46,8 @@ export default function App() {
         <Route path="/confirm" element={<Confirm />} />
         <Route path="/auth-error" element={<AuthError />} />
         <Route path="/get" element={<Get />} />
+        {/* Ads + bio: sends each phone to its own store. */}
+        <Route path="/download" element={<Download />} />
         <Route path="/welcome" element={<Navigate to="/" replace />} />
 
         <Route path="*" element={<NotFound />} />
