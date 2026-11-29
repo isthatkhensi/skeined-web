@@ -45,10 +45,10 @@ export default function PageShell({
           </ul>
 
           <a
-            href="/#waitlist"
+            href="/#download"
             className="rounded-full bg-ink px-5 py-3.5 text-xs font-semibold tracking-wide text-white transition hover:opacity-90"
           >
-            Join waitlist
+            Get the app
           </a>
         </div>
       </header>

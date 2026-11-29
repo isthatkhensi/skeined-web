@@ -1,3 +1,4 @@
+import StoreBadges from "./StoreBadges";
 import { Link } from "react-router-dom";
 import Brand from "./Brand";
 
@@ -31,7 +32,7 @@ export default function Footer() {
             <Brand className="text-ink" />
             <p className="mt-4 text-sm leading-relaxed text-ink/90">
               The calmest way to import patterns, keep your yarn in order, and
-              never lose your place in a row. Coming soon to iOS and Android.
+              never lose your place in a row. On iPhone and Android.
             </p>
             {/* Reach us — the numbers and postal address the store listings and
                 legal pages point at. tel: links, so a phone opens the dialler. */}
@@ -91,15 +92,10 @@ export default function Footer() {
             <h3 className="text-lg font-semibold text-ink">
               Ready to cast on?
             </h3>
-            <p className="mt-2 max-w-xs text-sm text-ink/90">
-              Join the waitlist and lock in Pro for life as a Founding Member.
+            <p className="mt-2 max-w-xs text-sm text-ink/90 md:ml-auto">
+              Get Skeined, and claim Pro for life while Founding Member spots last.
             </p>
-            <a
-              href="/#waitlist"
-              className="mt-5 inline-flex rounded-full bg-card px-6 py-3 text-sm font-semibold text-ink shadow-sm transition hover:opacity-90"
-            >
-              Join waitlist
-            </a>
+            <StoreBadges className="mt-5 justify-center md:justify-end" />
           </div>
         </div>
 
