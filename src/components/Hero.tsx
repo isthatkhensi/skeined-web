@@ -1,19 +1,9 @@
-import { useState } from "react";
 import { motion } from "framer-motion";
-import { useForm } from "react-hook-form";
-import { useNavigate } from "react-router-dom";
 import Brand from "./Brand";
+import StoreBadges from "./StoreBadges";
+import FoundingCounter from "./FoundingCounter";
 import heroMockup from "../assets/skeined-counter.png";
-import { detectCurrency, FOUNDING_PRICE } from "../lib/pricing";
-import { supabase } from "../lib/supabase";
-
-interface WaitlistForm {
-  email: string;
-}
-
-// No "success": the happy path navigates to /welcome, so the only states
-// this component still renders are the resting one and a failure.
-type SubmitStatus = "idle" | "error";
+import { isLaunched } from "../lib/links";
 
 const navLinks = [
   { label: "Features", href: "#features" },
@@ -22,59 +12,8 @@ const navLinks = [
   { label: "FAQs", href: "#faqs" },
 ];
 
-// Fifty is the real cap, set in the app (FOUNDING_MEMBER_CAP). It is the only
-// number here, and it is true today.
-//
-// There is deliberately NO counter. Nobody can buy until launch, so any "claimed"
-// figure would be either zero or invented — and a waitlist count is not a claim
-// count: someone who typed their email in has not committed to a price. When
-// purchases open, a real paid count can go here and nowhere before then.
-const SPOTS_TOTAL: number = 50;
-
 export default function Hero() {
-  const navigate = useNavigate();
-  const founding = FOUNDING_PRICE[detectCurrency()];
-
-  const [status, setStatus] = useState<SubmitStatus>("idle");
-
-  const {
-    register,
-    handleSubmit,
-    reset,
-    formState: { errors, isSubmitting },
-  } = useForm<WaitlistForm>();
-
-  const onSubmit = async (data: WaitlistForm) => {
-    setStatus("idle");
-
-    if (!supabase) {
-      // Local/unconfigured build — nothing to call. Don't pretend it worked.
-      setStatus("error");
-      return;
-    }
-
-    const { error } = await supabase.rpc("join_waitlist", {
-      p_email: data.email.trim(),
-      p_source: "website",
-      p_referrer:
-        typeof document !== "undefined" && document.referrer
-          ? document.referrer
-          : null,
-    });
-
-    if (error) {
-      // Never distinguish "already on the list" from any other failure here —
-      // join_waitlist() itself treats duplicates as a silent success, so a
-      // real error means something else went wrong (network, validation).
-      setStatus("error");
-      return;
-    }
-
-    reset();
-    // A page, not a line of text under the input: the inline message sat below
-    // the fold on a phone, so the form looked like it had done nothing.
-    navigate("/welcome");
-  };
+  const live = isLaunched();
 
   return (
     <section className="p-4">
@@ -97,10 +36,10 @@ export default function Hero() {
           </ul>
 
           <a
-            href="#waitlist"
+            href="#download"
             className="rounded-full bg-clay px-5 py-3.5 text-xs font-semibold tracking-wide text-ink shadow-sm transition hover:opacity-90"
           >
-            Join waitlist
+            Get the app
           </a>
         </nav>
 
@@ -129,76 +68,27 @@ export default function Hero() {
               And when both hands are busy, just count out loud.
             </motion.p>
 
-            <motion.form
-              id="waitlist"
+            <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4, duration: 0.6 }}
-              onSubmit={handleSubmit(onSubmit)}
-              noValidate
-              className="mx-auto mt-7 w-full max-w-[440px] scroll-mt-24 lg:mx-0"
+              className="mx-auto mt-7 w-full max-w-[440px] lg:mx-0"
             >
-              <div className="flex items-center gap-2 rounded-full border border-white/70 bg-white/70 p-[7px] pl-2 shadow-sm backdrop-blur-xl transition focus-within:ring-2 focus-within:ring-clay focus-within:ring-offset-2 focus-within:ring-offset-heroWash">
-                <label htmlFor="email" className="sr-only">
-                  Your email address
-                </label>
-                <input
-                  id="email"
-                  type="email"
-                  placeholder="Your email address"
-                  autoComplete="email"
-                  disabled={isSubmitting}
-                  {...register("email", {
-                    required: "Email is required",
-                    pattern: {
-                      value: /^[^@\s]+@[^@\s]+\.[^@\s]+$/,
-                      message: "Enter a valid email",
-                    },
-                    onChange: () => setStatus("idle"),
-                  })}
-                  className="min-w-0 flex-1 bg-transparent pl-3.5 text-[15px] text-ink placeholder:text-faint focus:outline-none disabled:opacity-60"
-                />
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="flex-shrink-0 rounded-full bg-clay px-5 py-3 text-[13px] font-semibold text-ink shadow-sm transition hover:-translate-y-px hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:opacity-60 disabled:hover:translate-y-0"
-                >
-                  {isSubmitting ? "Joining…" : "Join waitlist"}
-                </button>
-              </div>
-              <div
-                className="mt-2 min-h-[1.25rem] text-center text-[13px] leading-snug lg:text-left"
-                aria-live="polite"
-                role="status"
-              >
-                {errors.email && (
-                  <span className="text-ink/90">{errors.email.message}</span>
-                )}
-                {!errors.email && status === "error" && (
-                  <span className="text-ink/90">
-                    That didn't quite make it through — mind trying again in
-                    a moment?
-                  </span>
-                )}
-              </div>
-            </motion.form>
+              <p className="mb-3 text-[15px] font-semibold text-ink">
+                {live
+                  ? "Out now on iPhone and Android."
+                  : "Out 1/12 at 07:00. Pre-order on iPhone now."}
+              </p>
+              <StoreBadges className="justify-center lg:justify-start" />
+            </motion.div>
 
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.5, duration: 0.6 }}
-              className="mx-auto mt-6 w-full max-w-[440px] rounded-xl border border-linen bg-card p-4 shadow-md shadow-black/5 lg:mx-0"
+              className="mx-auto mt-6 w-full max-w-[440px] lg:mx-0"
             >
-              {/* One paragraph, not a terms list. The cap is real (SPOTS_TOTAL
-                  mirrors the app's FOUNDING_MEMBER_CAP) and the database
-                  enforces it, so the scarcity here is a fact rather than a
-                  device. No counter — see SPOTS_TOTAL above. */}
-              <p className="text-sm text-ink">
-                The first {SPOTS_TOTAL} makers become{" "}
-                <span className="font-bold">Founding Members</span> — Pro for
-                life, {founding} once. Places open on launch day, and the
-                waitlist hears first.
-              </p>
+              <FoundingCounter className="text-left" />
             </motion.div>
           </div>
 

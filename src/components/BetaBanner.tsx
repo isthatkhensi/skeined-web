@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { isLaunched } from "../lib/links";
 
 /**
  * Site-wide invitation to early access (once "testers wanted": the app is
@@ -19,7 +19,7 @@ import { Link } from "react-router-dom";
  * Mulberry is the brand's supporting colour — the email hero and the app
  * icon are both this pairing — and cream on it measures 9.2:1.
  */
-const DISMISSED_KEY = "skeined.betaBannerDismissed";
+const DISMISSED_KEY = "skeined.launchBannerDismissed";
 
 export default function BetaBanner() {
   // Start hidden and reveal after the storage read, so a dismissed banner
@@ -51,16 +51,18 @@ export default function BetaBanner() {
     <div className="sticky top-0 z-50 bg-mulberry text-page">
       <div className="mx-auto flex max-w-content items-center gap-3 px-5 py-2.5 sm:px-10">
         <p className="min-w-0 flex-1 text-[13px] leading-snug sm:text-sm">
-          <span className="font-semibold">Early access is open.</span>{" "}
-          <span className="text-page/80">
-            Get Skeined on iPhone or Android before launch, and help shape what comes next.
+          <span className="font-semibold">
+            {isLaunched() ? "Skeined is out now." : "Skeined launches 1/12 at 07:00."}
           </span>{" "}
-          <Link
-            to="/beta"
+          <span className="text-page/80">
+            The first 50 members get Pro for life.
+          </span>{" "}
+          <a
+            href="/#download"
             className="whitespace-nowrap font-semibold underline underline-offset-2 transition hover:text-clay"
           >
-            Count me in
-          </Link>
+            Get the app
+          </a>
         </p>
         <button
           type="button"

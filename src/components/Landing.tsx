@@ -4,6 +4,7 @@ import Pricing from "./Pricing";
 import Faq from "./Faq";
 import MakerNote from "./MakerNote";
 import Footer from "./Footer";
+import DownloadCta from "./DownloadCta";
 
 /**
  * The three-step section was removed 12 Aug 2026, not deleted — Steps.tsx and
@@ -29,6 +30,7 @@ export default function Landing() {
         <Pricing />
         <Faq />
         <MakerNote />
+        <DownloadCta />
       </main>
       <Footer />
     </>
