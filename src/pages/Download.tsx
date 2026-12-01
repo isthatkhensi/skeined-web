@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { APP_STORE_URL, PLAY_STORE_URL, isLaunched } from "../lib/links";
+import { trackStoreClick } from "../lib/track";
 
 /**
  * One link for ads and bios: iPhone/iPad → App Store, Android → Google Play
@@ -21,6 +22,11 @@ export default function Download() {
         .join("&");
       dest = ref ? `${PLAY_STORE_URL}&referrer=${encodeURIComponent(ref)}` : PLAY_STORE_URL;
     }
+    // Ads and bios land here, so this is where most store-bound traffic passes.
+    // Count it before leaving; the beacon survives the redirect.
+    const placement = `redirect${params.get("utm_content") ? `:${params.get("utm_content")}` : ""}`;
+    if (isIOS) trackStoreClick("app_store", placement);
+    else if (dest !== "/#download") trackStoreClick("google_play", placement);
     window.location.replace(dest);
   }, []);
 
