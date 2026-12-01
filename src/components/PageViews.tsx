@@ -34,6 +34,8 @@ export default function PageViews() {
       page_location: window.location.href,
       page_title: document.title,
     });
+    // Meta Pixel counts route changes the same way (it also only loads on the live domain).
+    (window as Window & { fbq?: (...args: unknown[]) => void }).fbq?.("track", "PageView");
   }, [pathname, search]);
 
   return null;
