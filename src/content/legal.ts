@@ -7,7 +7,7 @@
 
 export const LEGAL_READY = true;
 
-export const privacyMarkdown = `**Last updated:** 23 August 2026
+export const privacyMarkdown = `**Last updated:** 1 December 2026
 
 Skeined ("we," "us") is a knitting and crochet companion app, made by MalHQ, based in Johannesburg, South Africa. This policy explains what we collect, why, and what your rights are. Questions: **privacy@skeined.com**.
 
@@ -40,8 +40,9 @@ We also learn from how imported patterns parse. When a pattern's structure trips
 - **Sentry** — receives crash diagnostics (device/OS/app version and error traces) when the app crashes, so we can fix it. Only active in released builds, never in advertising.
 - **PostHog** — receives the product events described above (setup steps, and whether you returned), linked to your account ID so the counts are honest. No emails, no free text, no advertising identifiers, and nothing that follows you to other apps or websites.
 - **Google Analytics** — on the skeined.com **website only**, not in the app. It tells us how many people visited and which pages they read, using cookies set by Google. We use it to understand whether the site explains Skeined well, and for nothing else. You can opt out for every site you visit with [Google's browser add-on](https://tools.google.com/dlpage/gaoptout), or by blocking cookies in your browser — the site works exactly the same either way.
+- **Meta (Facebook and Instagram)** — on the skeined.com **website only**, not in the app. We advertise Skeined on Facebook and Instagram, and use the Meta Pixel on the website to see whether those ads work: whether someone who saw an ad visited the site, and whether they tapped through to the App Store or Google Play. The Pixel uses cookies and sends Meta the pages you visit on skeined.com, those store-button taps, and basic browser and device information. If you're signed in to Facebook or Instagram, Meta may link this to your account, under [Meta's Privacy Policy](https://www.facebook.com/privacy/policy/). You can control how Meta uses it for ads in [Meta's ad preferences](https://accountscenter.facebook.com/ad_preferences), or stop it by blocking cookies or third-party trackers in your browser — the site works exactly the same either way.
 
-**We do not use advertising networks. We do not sell your data, ever, to anyone.** The website's analytics cookies are for our own understanding of the site; they are not used to build a profile of you or to follow you elsewhere. We don't share your patterns, photos, or projects with other Skeined users unless a future feature explicitly asks you to publish or share something, and you choose to.
+**We do not sell your data, ever, to anyone.** The app contains no advertising SDKs and no advertising identifiers, and nothing you make in it — your patterns, photos, projects, yarn or notes — is ever shared with Meta or any other ad network. The only advertising tracking we use is the Meta Pixel on the skeined.com website, described above, to measure our own Facebook and Instagram ads. The website's Google Analytics cookies are only for our own understanding of the site. We don't share your patterns, photos, or projects with other Skeined users unless a future feature explicitly asks you to publish or share something, and you choose to.
 
 ## How long we keep it
 
