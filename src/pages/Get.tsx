@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { APP_STORE_URL } from "../lib/links";
+import { trackStoreClick } from "../lib/track";
 
 /**
  * Permanent hand-off to the App Store listing. Used in shares, QR codes and
@@ -8,6 +9,7 @@ import { APP_STORE_URL } from "../lib/links";
  */
 export default function Get() {
   useEffect(() => {
+    trackStoreClick("app_store", "get-redirect");
     window.location.replace(APP_STORE_URL);
   }, []);
 

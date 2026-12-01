@@ -1,4 +1,5 @@
 import { APP_STORE_URL, PLAY_STORE_URL, isLaunched } from "../lib/links";
+import { trackStoreClick } from "../lib/track";
 
 /**
  * Official store badges. Apple's links straight to the listing (a pre-order
@@ -9,9 +10,12 @@ import { APP_STORE_URL, PLAY_STORE_URL, isLaunched } from "../lib/links";
 export default function StoreBadges({
   className = "",
   align,
+  placement = "badges",
 }: {
   className?: string;
   align?: "start" | "center" | "end";
+  /** Where on the site these badges sit; sent with the store_click event. */
+  placement?: string;
 }) {
   const live = isLaunched();
   const justify =
@@ -20,6 +24,7 @@ export default function StoreBadges({
     <div className={`flex flex-wrap items-center gap-3 ${justify} ${className}`}>
       <a
         href={APP_STORE_URL}
+        onClick={() => trackStoreClick("app_store", placement)}
         target="_blank"
         rel="noopener noreferrer"
         className="inline-block transition hover:-translate-y-px hover:opacity-90"
@@ -30,6 +35,7 @@ export default function StoreBadges({
       {live ? (
         <a
           href={PLAY_STORE_URL}
+          onClick={() => trackStoreClick("google_play", placement)}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-block transition hover:-translate-y-px hover:opacity-90"
