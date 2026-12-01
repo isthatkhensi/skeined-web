@@ -95,7 +95,7 @@ export default function Footer() {
             <p className="mt-2 max-w-xs text-sm text-ink/90 md:ml-auto">
               Get Skeined, and claim Pro for life while Founding Member spots last.
             </p>
-            <StoreBadges className="mt-5 justify-center md:justify-end" />
+            <StoreBadges placement="footer" className="mt-5 justify-center md:justify-end" />
           </div>
         </div>
 

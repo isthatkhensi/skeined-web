@@ -20,7 +20,7 @@ export default function DownloadCta() {
               ? "Skeined is out now on iPhone and Android."
               : "Skeined is out 1/12 at 07:00. Pre-order on iPhone now and it downloads itself on launch day."}
           </p>
-          <StoreBadges align="center" className="mt-7" />
+          <StoreBadges placement="download-cta" align="center" className="mt-7" />
           <FoundingCounter className="mx-auto mt-8 max-w-[440px] text-left" />
         </Reveal>
       </div>

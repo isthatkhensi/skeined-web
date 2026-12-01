@@ -72,7 +72,7 @@ export default function Hero() {
               transition={{ delay: 0.4, duration: 0.6 }}
               className="mx-auto mt-7 w-full max-w-[440px] lg:mx-0"
             >
-              <StoreBadges className="justify-center lg:justify-start" />
+              <StoreBadges placement="hero" className="justify-center lg:justify-start" />
             </motion.div>
 
             <motion.div
