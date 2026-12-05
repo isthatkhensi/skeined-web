@@ -1,41 +1,58 @@
-import { useEffect } from "react";
-import { APP_STORE_URL, PLAY_STORE_URL, isLaunched } from "../lib/links";
-import { trackStoreClick } from "../lib/track";
+import { useEffect, useMemo, useState } from "react";
+import { APP_STORE_URL, isLaunched } from "../lib/links";
+import { isAndroid, isIOS, playStoreHref } from "../lib/storeLinks";
+import { trackStoreClick, type Store } from "../lib/track";
 
 /**
  * One link for ads and bios: iPhone/iPad → App Store, Android → Google Play
  * (from launch), anything else → the homepage download section. Carries the
  * ad's utm_* tags through to Google Play as an install referrer.
+ *
+ * Inside Instagram / Facebook on Android the Play link is a market:// link so
+ * the Play Store app opens instead of Play's web page (see lib/storeLinks).
+ * If the automatic hand-off is blocked, the page shows one big store button —
+ * a tap always works — rather than sending people back to the homepage.
  */
 export default function Download() {
-  useEffect(() => {
-    const ua = navigator.userAgent || "";
+  const { store, href, placement } = useMemo(() => {
     const params = new URLSearchParams(window.location.search);
-    const isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && "ontouchend" in document);
-    const isAndroid = /Android/i.test(ua);
-    let dest = "/#download";
-    if (isIOS) dest = APP_STORE_URL;
-    else if (isAndroid && isLaunched()) {
-      const ref = ["utm_source", "utm_medium", "utm_campaign", "utm_content"]
-        .filter((k) => params.get(k))
-        .map((k) => `${k}=${params.get(k)}`)
-        .join("&");
-      dest = ref ? `${PLAY_STORE_URL}&referrer=${encodeURIComponent(ref)}` : PLAY_STORE_URL;
-    }
-    // Ads and bios land here, so this is where most store-bound traffic passes.
-    // Count it before leaving; the beacon survives the redirect.
+    const utm = ["utm_source", "utm_medium", "utm_campaign", "utm_content"]
+      .filter((k) => params.get(k))
+      .map((k) => `${k}=${params.get(k)}`)
+      .join("&");
     const placement = `redirect${params.get("utm_content") ? `:${params.get("utm_content")}` : ""}`;
-    if (isIOS) trackStoreClick("app_store", placement);
-    else if (dest !== "/#download") trackStoreClick("google_play", placement);
-    window.location.replace(dest);
+    if (isIOS()) return { store: "app_store" as Store, href: APP_STORE_URL, placement };
+    if (isAndroid() && isLaunched())
+      return { store: "google_play" as Store, href: playStoreHref(utm || undefined), placement };
+    return { store: null, href: "/#download", placement };
   }, []);
 
+  const [showButton, setShowButton] = useState(store === null);
+
+  useEffect(() => {
+    // Ads and bios land here, so this is where most store-bound traffic passes.
+    // Count it before leaving; the beacon survives the redirect.
+    if (store) trackStoreClick(store, placement);
+    window.location.replace(href);
+    // Still here after a moment → the hand-off was blocked; offer a tap.
+    const id = window.setTimeout(() => setShowButton(true), 1200);
+    return () => window.clearTimeout(id);
+  }, [store, href, placement]);
+
+  const label = store === "app_store" ? "Open the App Store" : store === "google_play" ? "Open Google Play" : "Get the app";
+
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-4 px-6 text-center">
+    <main className="flex min-h-screen flex-col items-center justify-center gap-5 px-6 text-center">
       <p className="text-[15px] text-muted">Taking you to Skeined…</p>
-      <a href="/#download" className="text-sm font-semibold text-clay-ink underline">
-        Tap here if nothing happens
-      </a>
+      {showButton && (
+        <a
+          href={href}
+          onClick={() => store && trackStoreClick(store, `${placement}:tap`)}
+          className="rounded-full bg-clay px-8 py-4 text-[16px] font-bold text-ink shadow-sm transition hover:opacity-90"
+        >
+          {label}
+        </a>
+      )}
     </main>
   );
 }

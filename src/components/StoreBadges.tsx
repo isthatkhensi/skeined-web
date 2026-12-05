@@ -1,4 +1,5 @@
-import { APP_STORE_URL, PLAY_STORE_URL, isLaunched } from "../lib/links";
+import { APP_STORE_URL, isLaunched } from "../lib/links";
+import { playStoreHref } from "../lib/storeLinks";
 import { trackStoreClick } from "../lib/track";
 
 /**
@@ -18,6 +19,9 @@ export default function StoreBadges({
   placement?: string;
 }) {
   const live = isLaunched();
+  // market:// inside Instagram/Facebook on Android, https elsewhere.
+  const playHref = playStoreHref();
+  const playExternal = playHref.startsWith("http");
   const justify =
     align === "center" ? "justify-center" : align === "end" ? "justify-end" : align === "start" ? "justify-start" : "";
   return (
@@ -34,10 +38,9 @@ export default function StoreBadges({
       </a>
       {live ? (
         <a
-          href={PLAY_STORE_URL}
+          href={playHref}
           onClick={() => trackStoreClick("google_play", placement)}
-          target="_blank"
-          rel="noopener noreferrer"
+          {...(playExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
           className="inline-block transition hover:-translate-y-px hover:opacity-90"
           aria-label="Get it on Google Play"
         >
