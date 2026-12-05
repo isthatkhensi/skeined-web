@@ -6,7 +6,7 @@
  * whether a visit turned into a download attempt.
  *
  * `placement` says where the click came from (hero, footer, download-cta,
- * launch-sticker, redirect) so we can see which part of the page does the work.
+ * redirect) so we can see which part of the page does the work.
  *
  * Uses the beacon transport so the hit still goes out when the click
  * navigates away. The same click is sent to the Meta Pixel as a "Lead" so
