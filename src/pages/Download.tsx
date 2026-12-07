@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { APP_STORE_URL, isLaunched } from "../lib/links";
 import { isAndroid, isIOS, playStoreHref } from "../lib/storeLinks";
-import { trackStoreClick, type Store } from "../lib/track";
+import { trackStoreClick, trackStoreClickThen, type Store } from "../lib/track";
 
 /**
  * One link for ads and bios: iPhone/iPad → App Store, Android → Google Play
@@ -31,9 +31,11 @@ export default function Download() {
 
   useEffect(() => {
     // Ads and bios land here, so this is where most store-bound traffic passes.
-    // Count it before leaving; the beacon survives the redirect.
-    if (store) trackStoreClick(store, placement);
-    window.location.replace(href);
+    // Count it before leaving: wait (briefly) for GA4/Pixel to actually send,
+    // otherwise the redirect discards their queued hits.
+    const go = () => window.location.replace(href);
+    if (store) trackStoreClickThen(store, placement, go);
+    else go();
     // Still here after a moment → the hand-off was blocked; offer a tap.
     const id = window.setTimeout(() => setShowButton(true), 1200);
     return () => window.clearTimeout(id);
