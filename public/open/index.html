@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Open Skeined</title>
+<meta name="description" content="Open Skeined, the calm companion for knitters and crocheters.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FBF7F2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Brand values copied from the app's constants/colors.ts. */
+  :root {
+    --background: #FBF7F2;
+    --card: #FFFDFA;
+    --linen: #EBE3DA;
+    --primary: #E0A886;
+    --primary-deep: #B8795A;
+    --primary-ink: #8F5233;
+    --on-primary: #2A1A12;
+    --mulberry: #4E3F4C;
+    --text-primary: #211814;
+    --text-secondary: #75655C;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--text-primary);
+    font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-weight: 500;
+    font-size: 15px;
+    line-height: 23px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 20px;
+  }
+  main {
+    width: 100%;
+    max-width: 420px;
+    background: var(--card);
+    border: 1px solid var(--linen);
+    border-radius: 18px;
+    box-shadow: 0 2px 10px rgba(28, 25, 23, 0.04);
+    padding: 32px 24px;
+    text-align: center;
+  }
+  .wordmark {
+    color: var(--mulberry);
+    font-weight: 700;
+    font-size: 21px;
+    letter-spacing: 0.5px;
+    margin: 0 0 24px;
+  }
+  h1 {
+    color: var(--mulberry);
+    font-weight: 700;
+    font-size: 27px;
+    line-height: 33px;
+    margin: 0 0 12px;
+  }
+  p { color: var(--text-secondary); margin: 0 0 24px; }
+  .actions { display: flex; flex-direction: column; gap: 12px; }
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px 20px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 16px;
+    text-decoration: none;
+  }
+  .btn-primary { background: var(--primary); color: var(--on-primary); }
+  .btn-primary:active { background: var(--primary-deep); }
+  .btn-secondary { background: transparent; color: var(--primary-ink); border: 1px solid var(--linen); }
+  .hint { font-size: 12.5px; line-height: 18px; color: var(--text-secondary); margin: 16px 0 0; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="wordmark">Skeined</div>
+  <h1 id="title">Keep your place.</h1>
+  <p id="lede">Open Skeined to pick up where you left off.</p>
+
+  <!-- Phone: open the app, or get it -->
+  <div class="actions" id="phone" hidden>
+    <a class="btn btn-primary" id="open-app" href="skeined://open">Open Skeined</a>
+    <a class="btn btn-secondary" id="store" href="https://skeined.com/download">Get Skeined</a>
+    <p class="hint">No app yet? The second button takes you to the store.</p>
+  </div>
+
+  <!-- Computer: this lives on your phone -->
+  <div class="actions" id="desktop" hidden>
+    <a class="btn btn-secondary" href="https://apps.apple.com/app/skeined/id6787646718">Get it on the App Store</a>
+    <a class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=com.malhq.skeined">Get it on Google Play</a>
+    <p class="hint">Open this email on your phone and tap the button again.</p>
+  </div>
+
+  <noscript>
+    <div class="actions">
+      <a class="btn btn-secondary" href="https://apps.apple.com/app/skeined/id6787646718">Get it on the App Store</a>
+      <a class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=com.malhq.skeined">Get it on Google Play</a>
+    </div>
+  </noscript>
+</main>
+
+<script>
+(function () {
+  var APP_STORE = 'https://apps.apple.com/app/skeined/id6787646718';
+  var PLAY_STORE = 'https://play.google.com/store/apps/details?id=com.malhq.skeined';
+  var PACKAGE = 'com.malhq.skeined';
+
+  // The same targets the app knows (services/openLink.ts). Anything else opens Home.
+  var COPY = {
+    '': ['Keep your place.', 'Open Skeined to pick up where you left off.'],
+    'new-project': ['Start something new.', 'Open Skeined to set up your next project.'],
+    'continue': ['Your project is waiting.', 'Open Skeined to go straight back to your row.'],
+    'journey': ['See how far you have come.', 'Open Skeined to look at your streaks and badges.'],
+    'founding': ['Founding Member', 'Open Skeined to see the Founding Member offer.']
+  };
+
+  // /open, /open/, /open/continue, /open/continue/ → '' or 'continue'.
+  var match = window.location.pathname.match(/^\/open(?:\/([^\/?#]*))?\/?$/i);
+  var target = match && match[1] ? match[1].toLowerCase() : '';
+  if (!Object.prototype.hasOwnProperty.call(COPY, target)) target = '';
+  var appPath = 'open' + (target ? '/' + target : '');
+
+  var ua = navigator.userAgent || '';
+  var isAndroid = /Android/i.test(ua);
+  // iPadOS reports itself as a Mac; a touch screen gives it away.
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+
+  document.getElementById('title').textContent = COPY[target][0];
+
+  if (!isIOS && !isAndroid) {
+    document.getElementById('lede').textContent = 'Skeined lives on your phone.';
+    document.getElementById('title').textContent = 'Open this on your phone';
+    document.getElementById('desktop').hidden = false;
+    return;
+  }
+
+  document.getElementById('lede').textContent = COPY[target][1];
+  var openApp = document.getElementById('open-app');
+  var store = document.getElementById('store');
+
+  if (isAndroid) {
+    // An intent link opens the app when it is installed and falls back to
+    // Google Play when it is not, in Chrome and most in-app browsers.
+    openApp.href = 'intent://' + appPath + '#Intent;scheme=skeined;package=' + PACKAGE +
+      ';S.browser_fallback_url=' + encodeURIComponent(PLAY_STORE) + ';end';
+    store.href = PLAY_STORE;
+    store.textContent = 'Get it on Google Play';
+  } else {
+    openApp.href = 'skeined://' + appPath;
+    store.href = APP_STORE;
+    store.textContent = 'Get it on the App Store';
+  }
+  document.getElementById('phone').hidden = false;
+})();
+</script>
+</body>
+</html>

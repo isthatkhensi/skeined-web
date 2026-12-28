@@ -78,8 +78,10 @@ jobs:
 
           # -rlzc: recurse, keep symlinks, compress, checksum-compare. No --delete:
           # we only upload/update, never remove existing server files.
+          # .well-known: our two app-link files go up; cPanel's own SSL folders
+          # (acme-challenge, pki-validation) are never touched.
           attempt=1; max=3
-          until rsync -rlzc --exclude='.well-known/' -e "$RSH" \
+          until rsync -rlzc --exclude='.well-known/acme-challenge/' --exclude='.well-known/pki-validation/' -e "$RSH" \
                       dist/ "$REMOTE_USER@$REMOTE_HOST:$TARGET"; do
             code=$?
             if [ "$attempt" -ge "$max" ]; then
