@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.malhq.skeined",
+      "sha256_cert_fingerprints": [
+        "71:08:DB:5F:C8:AE:14:FB:A8:A9:5C:F3:63:45:2D:B1:06:7C:C0:B4:A0:A9:E0:44:16:F4:E6:51:28:9E:48:2C",
+        "B8:28:3A:03:24:6B:CC:61:6B:45:9F:50:DF:0A:5C:20:35:BD:0B:47:0C:0D:00:A1:18:43:4F:44:54:5E:D1:13"
+      ]
+    }
+  }
+]

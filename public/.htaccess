@@ -1,5 +1,21 @@
+# App-link files (skeined.com/open → the app). Real files, served as JSON, no
+# redirect: Apple and Google both refuse anything else.
+<Files "apple-app-site-association">
+  ForceType application/json
+</Files>
+<Files "assetlinks.json">
+  ForceType application/json
+</Files>
+
 RewriteEngine On
 RewriteBase /
+
+# Let .well-known through untouched (also keeps cPanel's SSL checks working).
+RewriteRule ^\.well-known/ - [L]
+
+# Every /open address (/open, /open/continue, /open/founding …) → the one
+# "Open Skeined" page. Before the SPA fallback, so React never sees /open.
+RewriteRule ^open(/.*)?$ open/index.html [L]
 
 # Serve real files/directories as-is (assets, images, etc.)
 RewriteCond %{REQUEST_FILENAME} -f [OR]
