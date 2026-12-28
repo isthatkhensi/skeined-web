@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["GPGSGW47YZ.com.malhq.skeined"],
+        "components": [
+          { "/": "/open" },
+          { "/": "/open/*" }
+        ]
+      }
+    ]
+  }
+}
