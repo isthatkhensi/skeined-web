@@ -15,7 +15,7 @@ RewriteRule ^\.well-known/ - [L]
 
 # Every /open address (/open, /open/continue, /open/founding …) → the one
 # "Open Skeined" page. Before the SPA fallback, so React never sees /open.
-RewriteRule ^open(/.*)?$ open/index.html [L]
+RewriteRule ^open(/.*)?$ open-app/index.html [L]
 
 # Serve real files/directories as-is (assets, images, etc.)
 RewriteCond %{REQUEST_FILENAME} -f [OR]
